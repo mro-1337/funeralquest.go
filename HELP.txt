@@ -1,4 +1,4 @@
-FUNERAL QUEST 1.9.5 - HELP
+FUNERAL QUEST 1.9.7 - HELP
 ==============================================================================
 Funeral Quest by Seth A. Robinson, ported to Go. One program (fq) runs the BBS
 door, the web game, the telnet and RLogin servers and the network link between
@@ -46,7 +46,7 @@ Funeral Quest
   fq rlogin [--port 1513]                       only the RLogin server (plus the network link)
   (fq telnet also takes RLogin callers when the rlogin_port setting or --rlogin-port is set)
 
-  fq admin players | config [key=value ...] | maint | backup | backups | reset [--wipe] | delete <name> | news <text>
+  fq admin players | config [key=value ...] | maint | backup | backups | delete-backup <file> | reset [--wipe] | delete <name> | news <text>
   fq admin sysop-password [password]        turn on the web sysop pages (/sysop)
   fq admin notes                            read the notes for the operator (forgotten passwords, Contact form)
   fq admin password <logon> <new password>  give a player who forgot theirs a new password
@@ -122,8 +122,14 @@ them.
 [Levels]
   level_pace               = 100          Leveling pace (%)
   level_gap                = 15           Raid level gap
-  rest_days                = 3            Rested days
   challenges_off           = false        No weekly challenges
+
+[Add-ons]
+  bingo_off                = false        No Bingo Night
+  black_cat_off            = false        No Black Cat
+  weapons_off              = false        No weapons at Di-Mart
+
+[Levels]
   season_days              = 0            Season length (days)
 
 [Hospital]
@@ -138,6 +144,10 @@ them.
   ai_skill                 = 70           AI skill (%)
   ai_attacks_off           = false        AI players don't attack
   ai_chat_off              = false        AI players stay quiet
+  ai_cafe_off              = false        No AI talk in the cafe
+  ai_tv_off                = false        No TV news about AI players
+  ai_ads_off               = false        No AI announcements in the paper
+  ai_crime_news_off        = false        No AI break-ins in the paper
 
 [Tournament]
   tourn_active             = false        Tournament mode

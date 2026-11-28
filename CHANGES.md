@@ -2,6 +2,21 @@
 
 Releases are numbered major.minor.patch. `fq version` (or `fqedit --version`) shows which one you have, and linked towns compare versions automatically.
 
+## 1.9.7 (2026-11-28)
+
+* **AI players talk far less.** All AI players together (and linked towns' AI players arriving over the network) now say at most one line in the cafe every 2 hours, counting the TV reporting on them, put at most one announcement in the Daily Times every 3 days, and make the paper with at most 2 break-in stories a day. They still play as before; it's only what everyone sees that's cut down. **New settings** (AI players group) turn AI chatter off area by area: cafe talk, TV news about them, announcements in the paper, break-in stories in the paper. They're this town's own choice: linked towns don't need to match and there's no vote. The first time 1.9.7 starts, the AI chatter already in the cafe and in old newspapers is thinned out to the same rate (real players' lines and stories are left alone).
+
+* **Linked towns tell each other about new versions.** When one town's update check finds a new Funeral Quest, every linked town hears about it (passed on from town to town), says so in the fq window and in a **New version** Mailbox note, and checks GitHub right away: towns with automatic updates install it as soon as nobody is playing. Only the version number travels; the download always comes from GitHub.
+
+## 1.9.6 (2026-11-28)
+
+* **Joe Johnston's old add-ons are built in**: **Bingo Night** at the church, the **Black Cat** event, and **Brass Knuckles and Body Armor** at Di-Mart (they wear out after nights of fighting). Each can be turned off under **Add-ons** in the settings.
+* **Turns no longer carry over.** Unused turns are lost at midnight again (the "Rested days" setting is gone): saved-up turns made the game lopsided. A player who piled up more than a day's turns gets cut back to a full day's worth the next time they log on, with a note saying so.
+* **The church's "Say hi" button is gone.**
+
+* **Delete backups** from the list on the News & maintenance tab: each backup has a **Delete** button (it asks first). Also `fq admin delete-backup <file>`.
+* **Linked towns are told when a sysop forces maintenance.** Running the daily maintenance by hand starts a new day early, so every linked town's sysop gets a **Maintenance forced** note in their Mailbox: which town, when, with what, and the day it went from and to.
+
 ## 1.9.5 (2026-11-28)
 
 * **Networked towns all give new players the same start.** Starting money, luck, hit points, strength, karma and rating must match across linked towns: the defaults, unless a settings vote changed them. A town whose sysop changes one by hand stops playing with linked towns (no shared rankings, raids, chat or letters; votes still go through) until it's put back, and the other towns refuse it too. The Settings tab warns before saving such a change, and the Status tab has **Put back the network's settings**.
