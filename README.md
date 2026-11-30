@@ -1,15 +1,6 @@
-hey guys.  these docs are intimidating.
-
-run it.  login via web.  set it up.  add a existing server to link up.   that's it. 
-there's more than one way to do things.  it's quick and easy. 
-
-you can run it as a web program AND a bbs doorgame.  or just a bbs doorgame. or a telnet or rlogin server.   you pick.
-
-
-
 # Funeral Quest — BBS door + web server (Go)
 
-Version 1.9.7. **New here? Start with `QUICK-INSTALL.md`.** `HELP.txt` lists every command and setting. See `CHANGES.md` for what's new; `fq version` shows the version you're running. The same guides are in `docs/` as web pages you can open in any browser.
+Version 1.9.8. **New here? Start with `QUICK-INSTALL.md`.** `HELP.txt` lists every command and setting. See `CHANGES.md` for what's new; `fq version` shows the version you're running. The same guides are in `docs/` as web pages you can open in any browser.
 
 **Contents:** The JPEG XL check · Sound · Install (Synchronet, Mystic, other BBSes, RLogin) · Web server · The sysop editor (fqedit) · Web admin pages · Security (HTTPS, block lists and bans) · Linking towns together (without the web server, versions and settings, settings votes, raids) · Sysop commands · Building from source · Credits
 
@@ -267,10 +258,11 @@ Then set **This server's web address** to the address the world uses: `https://f
 
 1. Settings → Server → **Network port** = e.g. `8090`, then restart `fq web`. It opens a second port that only answers other Funeral Quest servers; the game isn't served there.
 2. Forward that port on your router to the Funeral Quest machine.
-3. Settings → Network → **Linked servers use the network port only** = Yes. It's also a checkbox on the Network tab and a switch in fqedit → Network links.
+3. Settings → Network → **Other towns connect on the network port only** = Yes. It's also a checkbox on the Network tab and a switch in fqedit → Network links.
    * The address given to other towns becomes your host name on the network port, e.g. `http://tiestudio.ca:8090`. Just set **This server's web address** to your host name (any address on that host will do).
    * The web port stops answering other servers, so linking never goes through Caddy.
    * Towns already linked to you are told the new address and switch by themselves.
+   * If the network port should be reached at a different host name or an IP address (the web address goes through a proxy, say), put it in Settings → Network → **Network port address**, e.g. `http://203.0.113.5:8090`. Other towns are given exactly that address.
 
 The certificate is optional on the network port. By default it uses plain HTTP, which is fine because messages between towns are signed and can't be faked or changed. Set **HTTPS on the network port** (Settings → Server) to use your certificate there too, which also keeps letters private on the way.
 
@@ -364,7 +356,7 @@ Only one program per town does the network work at a time. If you run `fq web` a
 
 **How raids get in.** Nobody can connect to an outbound-only town, so it fetches its visits instead. It keeps a waiting request open on every town it's linked to. When a player there breaks in, picks a lock, steals, fights or hires the Twins, that town queues the step. The outbound-only town picks it up at once, referees it with its own rules on its own player, and sends the result back. To players it feels the same as any other town; each step takes a fraction of a second.
 
-While it's online and fetching, other towns treat it as fully linked. If its server is off, it's shown as **outbound only and not online right now**, and its players can't be visited until it's back. A town that normally can be reached but currently can't be is shown as **not reachable**.
+While it's online and fetching, other towns treat it as fully linked. If its server is off, it's shown as **outbound only and not online right now**: its players can still be visited, as planned visits (night raids) that are carried out the next time it checks in, and the raider gets a letter with the result. The same goes for a town that normally can be reached but hasn't been lately.
 
 **Night raids.** When a town can't be reached right now (an outbound-only town that's offline, or a town that's down), its players still show in **Rival parlors**, marked **night raid**. A night raid is planned in one go: pick steal, fight or arson (arson is paid up front). The plan is saved and handed to that town the next time it fetches. That town runs the whole raid on its own player with its own rules, and the result (spoils, letters to both players, the news) comes back on a later fetch. If the town doesn't fetch within 3 days, the raid is called off and anything paid is refunded.
 
@@ -510,7 +502,7 @@ A new game day starts at local midnight, on the first action after midnight (the
 
 Funeral Quest is light: it typically needs 30–60 MB of memory and very little CPU, so a $5 VPS or a Raspberry Pi runs it fine. The game only rewrites its data file when something actually changed, which spares SD cards and slow disks. If your server is very small or has many linked towns, these settings (Settings → **Performance**) help further:
 
-* **Sync with linked towns every (seconds):** 30 normally. 60–300 means fewer requests with many linked towns. Your own chat and letters still go out right away; other towns' news and players arrive a little later.
+* **Time between syncs with linked towns (seconds)** (Network group): 120 normally, 30 to 3600. Longer means less traffic; chat and letters still go out within about 10 seconds, and break-ins happen right away either way.
 * **No live chat connections:** normally one connection per linked town stays open so their chat appears in the cafe at once. Turned on, chat from other towns arrives with each sync instead, and those connections (and their memory) go away.
 * **Memory limit (MB):** for example 64 or 128 on a tiny VPS. fq tidies up its memory sooner to stay near it (a little more CPU, less RAM). Takes effect when fq starts.
 
@@ -544,6 +536,7 @@ From 1.9.0 on, the game can update itself from the project's [Releases page on G
   * `fq update --check` says whether there's a newer version, `fq update` installs it after asking, and `fq update undo` goes back.
 * **Update settings** (at the bottom of the Updates tab; also in fqedit and `fq admin config`): **Don't check for updates**; **Get updates from** (another GitHub project, `owner/name`); **My service manager restarts it**: if fq runs under NSSM, as a Windows service or under systemd, turn this on and fq exits with code 3 after an update instead of restarting itself, so the service manager starts the new version. (On Linux, restarting itself keeps the same process, so systemd is fine either way.)
 * **Automatic updates (off unless you turn them on):** tick **Install updates automatically** at the top of the Updates tab. fq then downloads a new version as soon as it finds one (it checks every hour, or as often as **Check for updates every (hours)** says) (even while people are playing), and installs it once nobody has been playing for a minute, then restarts on it. Only one running copy of fq does the installing; the others restart onto the new version once nobody is online. The data folder is backed up first and the Updates tab's **Go back** works as usual.
+* **Door-only BBSes:** run  `fq net --once`  from a timed event (every few minutes) or keep  `fq net`  running; the timed event also tells you about new versions and, with automatic updates on, installs them when nobody is in the door. A door with nothing keeping its network going plays as a local game ("This is a local game" on the main menu).
 * **Linked towns pass the word.** When any town's update check finds a new version, it tells every linked town, and they pass it on to theirs. A town that hears of a version newer than its own prints it in the fq window, leaves a **New version** note in the Mailbox (and on the Updates tab), and checks GitHub right away instead of waiting for its next check, so a town with automatic updates installs it within minutes (once nobody is playing). Only the version number travels between towns: the release itself always comes from GitHub, so a town can't push anything onto another.
 * **Permission errors when updating** (usually on Linux, when the game was installed as root but runs as the BBS user): see **`UPDATE-PERMISSIONS.md`** for the one-line fix.
 * Ready-made updates are for the Windows and Linux programs. On macOS or BSD, build the new version from the source package.

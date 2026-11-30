@@ -2,6 +2,21 @@
 
 Releases are numbered major.minor.patch. `fq version` (or `fqedit --version`) shows which one you have, and linked towns compare versions automatically.
 
+## 1.9.8 (2026-11-30)
+
+* **`fq net --once` (the BBS timed event) handles updates too**: it tells the sysop when linked towns say a new version is out, checks GitHub, and with automatic updates on downloads the new version and installs it when nobody is in the door (otherwise at a later timed event).
+* **A door on its own is a local game.** When nothing keeps the town's network going (no `fq web`, `fq telnet`, `fq rlogin` or `fq net` running, and no `fq net --once` timed event in the last 2 hours), the door plays without the other towns and the main menu says "This is a local game". Players no longer see network error messages: a town that can't be reached just "isn't answering right now" (details go to the sysop's log).
+* **Linking warns towns that can't stay connected**: linking from a town with no network address, or with nothing running to keep the network going, shows how to stay connected (keep `fq web` or `fq net` running).
+* **Towns are reached only through hubs that work.** A town that can't be reached directly is reached through a linked town only if this town gets through to that hub directly (not one behind a broken proxy, or one that connects out only), and when a hub stops working the next working one is picked automatically.
+* **Less network traffic.** Syncs every 2 minutes instead of 30 seconds (new **Time between syncs with linked towns** setting, Network group, 30 seconds to an hour), held-open connections wait twice as long, and chat and letters go out within about 10 seconds.
+* **Towns not heard from in 7 days are taken off every town's list** (they can link again any time).
+* **Sysop's e-mail address**: asked when the admin password is set up, and on the sysop pages for towns that don't have one yet; needed to link; shown to linked towns' sysops on the Network page (never to players).
+* **New: Network port address** (Network group): give other towns an IP address or a different host name for your Network port, e.g. `http://203.0.113.5:8089`. When set, linked towns use it instead of This server's web address (handy when the web address goes through a proxy or a host name that doesn't reach the network port). Changing it is passed on to linked towns by itself.
+* **Network settings come right after the Game settings** on the Settings tab, and "Linked servers use the network port only" is now "Other towns connect on the network port only", with a plainer explanation.
+* **Switching to https:// offers to make a certificate and restarts the web server in HTTPS mode**, from the Settings tab or after making a certificate on the Security tab.
+* **Offline towns can still be visited**: a town that hasn't answered lately (not just towns that connect out only) gets planned visits, carried out when it next checks in. The Network page shows the address each town's sysop gave, with the hub it's reached through underneath.
+* **No duplicate names across the network**: new players and name changes are checked against linked towns' players, and an AI player whose name turns up in a linked town takes another.
+
 ## 1.9.7 (2026-11-28)
 
 * **AI players talk far less.** All AI players together (and linked towns' AI players arriving over the network) now say at most one line in the cafe every 2 hours, counting the TV reporting on them, put at most one announcement in the Daily Times every 3 days, and make the paper with at most 2 break-in stories a day. They still play as before; it's only what everyone sees that's cut down. **New settings** (AI players group) turn AI chatter off area by area: cafe talk, TV news about them, announcements in the paper, break-in stories in the paper. They're this town's own choice: linked towns don't need to match and there's no vote. The first time 1.9.7 starts, the AI chatter already in the cafe and in old newspapers is thinned out to the same rate (real players' lines and stories are left alone).

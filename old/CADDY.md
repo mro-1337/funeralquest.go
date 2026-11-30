@@ -6,13 +6,13 @@ This guide is for sysops who put Caddy in front of `fq web` to get HTTPS. Caddy 
 
 ## 1. Set up Funeral Quest
 
-In the sysop pages (`/sysop`), open **Settings → Server**:
+In the sysop pages (`/sysop`):
 
-| Setting | Set it to |
-|---|---|
-| Web server port | `8080` |
-| Web server listens on | `127.0.0.1` (only Caddy can reach the game directly) |
-| Behind my own proxy | **Yes** |
+| Where | Setting | Set it to |
+|---|---|---|
+| Settings → Server | Web server port | `8080` |
+| Settings → Server | Web server listens on | `127.0.0.1` (only Caddy can reach the game directly) |
+| Security tab | Behind my own proxy | **Yes** |
 
 Restart `fq web`.
 
