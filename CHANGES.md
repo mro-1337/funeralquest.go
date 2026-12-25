@@ -2,6 +2,94 @@
 
 Releases are numbered major.minor.patch. `fq version` (or `fqedit --version`) shows which one you have, and linked towns compare versions automatically.
 
+## 1.9.19 (2026-12-25)
+
+* **Who's online, and telegrams.**  `O` at your desk shows everyone who's on now, in this town and every linked town, with where they are (at their desk, in the cafe, at the bank...).  Pick someone to:
+  * **Send a telegram**: a short message (up to 200 characters) that pops up at the top of their next screen, with `Y` to reply.  If they're in the cafe it shows on the wall straight away.
+  * **Invite them to the bar**: their screen says "*Mort* has invited you to the bar to chat", with `G` to go straight to the Pale Horse.
+  * Telegrams and invitations to linked towns go over the network within about ten seconds.  (A town on an older version gets a telegram as a letter.)
+* **Your stats show your Brass Knuckles and Body Armor**, with what they add and how many nights of fighting they have left (lockpicks, the padlock, the smoke detector and the safe were already there).
+
+## 1.9.18 (2026-12-25)
+
+* **Unwrapping your Christmas present is an event now.**  On the 25th and 26th, `X` at your desk takes you to the present under your tree: a big box in red paper with gold stars, a green bow and a tag from Santa.  You can `S`hake it (it gives a hint about what's inside: keys jingling, metal clanking, paper rustling...), `T`ear off the paper, `O`pen the box, and then `D`ig through the tissue paper at the bottom for **Christmas candy**.  Every box has three or four candies and each one does something: Peppermint Swirl (luck +5), Ribbon Candy (+1 turn), Gumdrops (hit points full), Chocolate Coins (some cash), Fudge (strength +2), Gingerbread Man (karma +3), Licorice Whip (+10 bury points), Rock Candy (+1 hit point for good).
+  * **The gifts are random**, and the big ones are rare: tags, a cash card, a **Deathville Casket & Supply Co. gift card** ($500 to $5,000) and lockpicks are the common ones; joke gifts (coffin socks, a lump of coal, a snow globe with a tiny graveyard, a fruitcake) turn up too; Brass Knuckles, Body Armor, a padlock or a fire alarm now and then; gold tags and a safe rarely; and a **new hearse** about one present in fifty.  You never get a second padlock, fire alarm or safe.
+  * New pictures: the wrapped present, the box with its paper torn off and light pouring out, the gift card, and a pile of Christmas candy.
+* **Christmas decorations in every place in town** (web and BBS door): Yang's (snow on the roofs, lights, a wreath on the doors), the bank (garland, a wreath on the teller's cage, presents, and a Santa hat on the teller), the supply store, the hospital desk and the hospital room, Spirit University (the bust gets a Santa hat), the street of parlors (lights between the lamp posts, wreaths, snow), City Hall, the church, the graveyard (snow and wreaths on the headstones), the rival funeral home, the homes you visit and the embalming room.  They're up from December 1st to 31st like the rest of Christmas.
+
+## 1.9.17 (2026-12-24)
+
+* **The Pale Horse Cafe opens on its keys.**  `C` starts chatting (ESC, or Enter on an empty line, stops), `T` talks to Bertram, `D` buys a drink, `J` plays blackjack with the elves at Christmas and ESC leaves.  What people say still scrolls by on the wall the whole time.  On the web, press C or click the chat box to talk; ESC there stops typing instead of leaving.
+* **A jukebox in the Pale Horse** (`K` in the cafe or at the bar).  A dollar plays a song, and it keeps playing while you're in the bar and the cafe (on the web and in SyncTERM); leaving the Pale Horse stops it.  From December 1st to 31st it only plays Christmas carols (Jingle Bells, Deck the Halls, We Wish You a Merry Christmas, Joy to the World, Silent Night); the rest of the year it plays six songs by the town's own bands: Embalmer's Boogie (The Formaldehydes), Pine Box Polka (Eddie Shroud & His Polka Pallbearers), Last Dance at the Wake (Velma Crane), Six Feet of Surf (The Gravediggers), Graveyard Shift Shuffle (Doc Toombs & the Night Crew) and Mourning Coffee (The Lid Lifters).  The carols are public domain and the other songs were written for the game; all of them are played on a little synthesizer.  New picture: the jukebox.
+* **City Hall has the Winners Board, the Book of Deeds and the Hall of Legends.**  The Winners Board lists everyone who won a tournament, finished in a season's top three or retired a Living Legend, **in this town and every linked town** (each town sends its own winners when it syncs; towns on older versions just don't show up on it).  Winners from before this version are put on the board from the Book of Deeds and the Hall of Legends.  The Book of Deeds is still at Spirit University and the Hall of Legends at the Graveyard too.
+* **Half as much NPC chatter in the cafe**: one line from the computer players (or the TV about them) every 4 hours at most, instead of every 2.
+* **Christmas now lasts through December 31st** and is packed away on January 1st (presents are still on the 25th and 26th).
+* **No two funeral parlors have the same name**, here or in any linked town (`The Pine Box` and `pine box` count as the same):
+  * New players are asked to pick another parlor name if it's taken.
+  * Computer players never pick a taken parlor name, and any computer player whose parlor has the same name as another open parlor (a real player's, an older computer player's, or one in a linked town) renames it, and the town hears about it.  Real players' parlors are never renamed.
+  * Lots of new funny parlor names for the computer players (Rest In Pieces, Hearse & Hearsay, Rigor Mortuary, Tomb With A View, Croak & Dagger, Remains To Be Seen and many more).
+* **A second Christmas present is never a wasted one**: if you still have the Brass Knuckles or Body Armor from the first, Santa brings something else.  The Body Armor present matches its new picture (football pads, a leather helmet and a washboard, with a bow).
+* **A bingo win shows a pile of cash** instead of the lottery ticket (the lottery pictures are for the lottery).
+* **The bonus letter for doing all three weekly challenges has its own picture**: a big gold BONUS! with party streamers, poppers and confetti (web and BBS door), instead of the lottery ticket.
+
+## 1.9.16 (2026-12-23)
+
+* **New pictures in the game's style** (web and BBS door):
+  * **Body Armor** is now football shoulder pads, a cracked old leather football helmet and a washboard for a chest plate, all held together with duct tape.
+  * **Top seller of the day**: the letter shows a pile of cash instead of the lottery ticket.
+  * **Attacked in your sleep**: the letter shows the person who did it, a man in a black ski mask grabbing for you, instead of the skeleton.
+  * **Forever Fragrant** (the coffin air freshener news event) shows a can of Forever Fragrant and a hanging air freshener instead of a rose.
+  * **The money bag** is cleaned up: no purple smudge, and no border round the bag.
+* **BBS door: pictures with see-through parts draw cleanly on screens with no background** (letters, events, items, the bank).  The door drew them without their mask there, so the colours hidden in the see-through parts showed as a grey box or blobs round the picture (the money bag, the roses, the frat pledge).  This showed in terminals that draw JPEG XL themselves, like GoTerm.
+* If you changed `gamedata/events.txt` yourself, the Forever Fragrant event's picture is `flash/stuff/air_freshener.swf`.
+
+## 1.9.15 (2026-12-20)
+
+* **Families now come to see you in your funeral home.**  Behind each customer is one of three new rooms instead of the old random backgrounds (a tree, a chapel, a field of flowers): the viewing room (drapes, a casket under a flower spray, lamps), the arrangement office (bookshelf of catalogs and urns, grandfather clock, lilies and a box of tissues) and the visitation chapel (stained-glass window, flower stands, rows of chairs, a portrait on an easel).  At Christmas they get garland, lights, a wreath and poinsettias (and a little tree in the office).
+
+## 1.9.14 (2026-12-20)
+
+* **Christmas in Deathville.**  From December 1st through the 26th (by the server's clock):
+  * **Snow on the town map**, with snow on the rooftops, a snowman, decorated trees, and snow falling on the web.
+  * **Santa's Workshop** in the town square (on the map, or `x`).  Sit on Santa's lap and tell him what you want for Christmas; he checks whether you've been naughty or nice and gives you a **candy cane** (once a day: hit points full, luck +2).
+  * **A Christmas tree in your office**, with snow outside the window.
+  * **A present under the tree on Christmas Day and the day after** (one each day, `Unwrap your present` at your desk): a better hearse, Brass Knuckles, Body Armor, wood, silver or gold tags, cash, or a fruitcake.
+  * **Drunk elves at the Pale Horse bar**, and **blackjack** with them: one deck, the elf stands on 17, blackjack pays 3 to 2, double down on your first two cards, 10 hands a day, bets up to $1,000 plus $250 a level.  Walking away from a hand loses the bet.  Bertram wears a Santa hat and tells Christmas stories.
+  * **Decorations on every screen**: Christmas lights and holly on the web, and lights and a Merry Christmas on the BBS door's stats box.
+  * On **December 27th** it's all packed away until next year.  A sysop who'd rather skip it sets **No Christmas** (`xmas_off`, Add-ons).  To try it out any time of year, start fq with `FQ_TODAY=2026-12-25` (pretends it's that day).
+  * New pictures in the game's style: Santa, his workshop, the snowy map, the office with its tree, the bar with the elves, a candy cane and an opened present (web and BBS door).
+* BBS door: card suits show as the CP437 suit characters.
+
+## 1.9.13 (2026-12-01)
+
+* **Linked towns are reached at their own address as soon as it works.** A town that linked while it had no working address (its port wasn't open yet, it got an address later, or it was introduced by a town that couldn't reach it) used to stay "reached through" another town for good, even once its address worked. Now, when a linked town announces an address that isn't the one in use, your town tries it (again every 10 minutes if it fails) and goes there directly as soon as the town answers, signed with its own key. The same check lets a linked town move to another host. Only your town needs 1.9.13 for this: older towns already announce their address.
+* **Typing a linked town's address in "Link to another Funeral Quest server" switches it to that address**, replacing the town it was reached through.
+* **When a go-between can't deliver** ("isn't online right now", "didn't answer"), the message is tried through the other linked towns that know the far town, and the one that works is used from then on.
+* **The Network tab tells an announced address apart from the one in use**: a town's own address that isn't used yet is marked "not used yet" under it.
+
+## 1.9.12 (2026-12-01)
+
+* **Music no longer plays on under the next screen's music.** Long sounds that play once (the intro, the church, a funeral, a lost fight) stop when you move on to another scene, on the web and in the BBS door (SyncTERM). On the web every sound is tracked, so a scene's music can't be left running if you click through quickly.
+* **Cleaner BBS door pictures.** Every door picture with see-through parts (people, objects, and a few backgrounds such as Spirit University) was made again from the full-size web art: edges no longer pick up dark speckles, see-through spots in backgrounds are filled with the colours around them instead of black, and the JPEG XL pictures are a little sharper.
+* **The letter about fighting off an intruder in your sleep shows the battle-won picture** (the money bag), not the ambulance: you won that fight.
+* **The town map's music, and every other looping sound, loops without a gap.** The loops were cut from the old Flash files with a moment of silence at each end; they're now trimmed to their exact length with the end flowing into the start (map, sneaking and fight music, the parlor, Yang's, the desk, embalming room, hospital, fire and the rest), and the web plays them with Web Audio, which starts the next pass without a pause.
+
+## 1.9.11 (2026-11-30)
+
+* **Much smaller downloads**: about 24 MB for Linux (was 39), 21 MB for Windows (was 33) and 9 MB for the source (was 12):
+  * **The sysop editor is part of fq now**: `fq edit` (or the `fqedit` / `fqedit.bat` launchers, so `fqedit` still works). Each package carried a second 7 MB program for every system. The old `fqedit` programs are deleted by themselves after updating.
+  * **The BBS door pictures are a third of the size**: 256-colour PNGs (what Sixel terminals get anyway) whose see-through parts replace the separate .pbm mask files.
+
+## 1.9.10 (2026-11-30)
+
+* **A town you removed has to be let back in by hand.** If a town you took off the Network list tries to link again, it waits as "removed: wants back", and the Network tab asks: **Yes, link again**, **No** (it stays removed; if it asks again you're asked again) or **No, and block it**. This holds even with "Accept link requests automatically" on. Towns taken off the list automatically after 7 days of silence aren't affected.
+
+## 1.9.9 (2026-11-30)
+
+* **Fixed: towns on 1.9.7 or older lost live chat and raid fetches from 1.9.8 towns.** 1.9.8 held those connections open for 50 seconds, but older towns give up after 40, so every one failed quietly and was retried more and more slowly (raids into an older outbound-only town through a 1.9.8 hub could fail). Towns now say how long they'll wait, and towns that don't (older versions) are answered within 25 seconds as before.
+* **Time between syncs with linked towns can go as low as 5 seconds** (it was 30 at the least); 0 still means 2 minutes.
+* **The Updates tab no longer shows an old "Newest release"** after an update: an answer from before the running version was installed is dropped, opening the Updates tab always asks GitHub for the newest release, and the Status tab asks again when the last answer is missing or more than 10 minutes old.
+
 ## 1.9.8 (2026-11-30)
 
 * **`fq net --once` (the BBS timed event) handles updates too**: it tells the sysop when linked towns say a new version is out, checks GitHub, and with automatic updates on downloads the new version and installs it when nobody is in the door (otherwise at a later timed event).

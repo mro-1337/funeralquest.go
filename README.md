@@ -1,8 +1,10 @@
 # Funeral Quest — BBS door + web server (Go)
 
-Version 1.9.8. **New here? Start with `QUICK-INSTALL.md`.** `HELP.txt` lists every command and setting. See `CHANGES.md` for what's new; `fq version` shows the version you're running. The same guides are in `docs/` as web pages you can open in any browser.
+Version 1.9.19. **New here? Start with `QUICK-INSTALL.md`.** `HELP.txt` lists every command and setting. See `CHANGES.md` for what's new; `fq version` shows the version you're running. The same guides are in `docs/` as web pages you can open in any browser.
 
-**Contents:** The JPEG XL check · Sound · Install (Synchronet, Mystic, other BBSes, RLogin) · Web server · The sysop editor (fqedit) · Web admin pages · Security (HTTPS, block lists and bans) · Linking towns together (without the web server, versions and settings, settings votes, raids) · Sysop commands · Building from source · Credits
+**New in 1.9.19:** see who's online (here and in linked towns) with `O` at your desk, and send them a telegram or invite them to the bar to chat; your stats now show your Brass Knuckles and Body Armor.  **1.9.18:** unwrap your Christmas present (shake it, tear the paper, open it, eat the candy) and Christmas decorations in every place in town.
+
+**Contents:** The JPEG XL check · Sound · Install (Synchronet, Mystic, other BBSes, RLogin) · Web server · The sysop editor (fq edit) · Web admin pages · Security (HTTPS, block lists and bans) · Linking towns together (without the web server, versions and settings, settings votes, raids) · Sysop commands · Building from source · Credits
 
 Seth A. Robinson's 2001 *Funeral Quest*, ported to **Go** as one program that runs as:
 
@@ -15,24 +17,24 @@ Towns on different servers can **link together**: type in the other server's add
 
 No runtimes, no installers, no npm, no database server. It's a single executable plus a folder of data files.
 
-Every system has two programs: **fq** (the game: door, web server, telnet server and sysop commands) and **fqedit** (the full-screen sysop editor).
+Every system has one program, **fq**: the game (door, web server, telnet server and sysop commands) and the full-screen sysop editor (`fq edit`). The `fqedit` / `fqedit.bat` launchers next to it start the editor too, so `fqedit` still works.
 
-| System | Game | Editor |
-|---|---|---|
-| Windows 64-bit (most PCs) | `fq.exe` | `fqedit.exe` |
-| Windows 32-bit (and 32-bit BBS software on 64-bit Windows) | `fq32.exe` | `fqedit32.exe` |
-| Windows on ARM | `fq-arm64.exe` | `fqedit-arm64.exe` |
-| Linux x86-64 | `fq-linux` | `fqedit-linux` |
-| Linux 32-bit x86 | `fq-linux32` | `fqedit-linux32` |
-| Linux ARM 64-bit (Raspberry Pi 4/5 with a 64-bit OS, ARM servers) | `fq-linux-arm64` | `fqedit-linux-arm64` |
-| Linux ARM 32-bit (Raspberry Pi with a 32-bit OS) | `fq-linux-arm` | `fqedit-linux-arm` |
-| macOS Apple Silicon (M1 and later) | `fq-macos-arm` | `fqedit-macos-arm` |
-| macOS Intel | `fq-macos-intel` | `fqedit-macos-intel` |
-| FreeBSD x86-64 / ARM64 | `fq-freebsd` / `fq-freebsd-arm64` | `fqedit-freebsd` / `fqedit-freebsd-arm64` |
-| OpenBSD x86-64 | `fq-openbsd` | `fqedit-openbsd` |
-| NetBSD x86-64 | `fq-netbsd` | `fqedit-netbsd` |
+| System | Program |
+|---|---|
+| Windows 64-bit (most PCs) | `fq.exe` |
+| Windows 32-bit (and 32-bit BBS software on 64-bit Windows) | `fq32.exe` |
+| Windows on ARM | `fq-arm64.exe` |
+| Linux x86-64 | `fq-linux` |
+| Linux 32-bit x86 | `fq-linux32` |
+| Linux ARM 64-bit (Raspberry Pi 4/5 with a 64-bit OS, ARM servers) | `fq-linux-arm64` |
+| Linux ARM 32-bit (Raspberry Pi with a 32-bit OS) | `fq-linux-arm` |
+| macOS Apple Silicon (M1 and later) | `fq-macos-arm` |
+| macOS Intel | `fq-macos-intel` |
+| FreeBSD x86-64 / ARM64 | `fq-freebsd` / `fq-freebsd-arm64` |
+| OpenBSD x86-64 | `fq-openbsd` |
+| NetBSD x86-64 | `fq-netbsd` |
 
-The downloads are split by system: a Windows `.zip`, a Linux `.tar.gz` (unpack with `tar -xzf`), and a source `.zip`. For macOS and the BSDs, build from the source archive (`./build.sh`, needs Go 1.24+). Each one is complete: the programs for that system plus all the art, sounds, texts and source code. The examples below use `fq.exe`; on other systems use the matching name, e.g. `./fq-linux`. On Unix-like systems you may need `chmod +x fq-* fqedit-*` first. On macOS, the programs aren't signed by Apple, so the first time run `xattr -d com.apple.quarantine fq-macos-* fqedit-macos-*` (or right-click → Open).
+The downloads are split by system: a Windows `.zip`, a Linux `.tar.gz` (unpack with `tar -xzf`), and a source `.zip`. For macOS and the BSDs, build from the source archive (`./build.sh`, needs Go 1.24+). Each one is complete: the programs for that system plus all the art, sounds, texts and source code. The examples below use `fq.exe`; on other systems use the matching name, e.g. `./fq-linux`. On Unix-like systems you may need `chmod +x fq-* fqedit` first. On macOS, the programs aren't signed by Apple, so the first time run `xattr -d com.apple.quarantine fq-macos-*` (or right-click → Open).
 
 ```
 assets/       pictures: assets/door (JPEG XL + PBM masks + PNG twins), assets/web (JPEG XL)
@@ -174,9 +176,9 @@ Browsers with native JPEG XL (Safari) show the art directly. For other browsers 
 * **You're told about new notes:** the web admin pages show them on the Status tab and in the new **Mailbox** tab, and the window of a running `fq web`, `fq telnet` or `fq net` prints `*** New note for the operator ... Push R and Enter to read it.` Typing `r` and Enter shows the new notes. `fq admin notes` lists them all.
 * **Answering a forgotten password:** passwords are stored scrambled, so nobody (the sysop included) can look one up. Set a new one, then e-mail it to the player. On the **Mailbox** tab: type the new password, **Set new password**, then **E-mail them** opens your mail program with the message written out. From the command line: `fq admin password <logon> <new password>`. A forgotten-password note shows which parlor the logon name belongs to and the e-mail address on file, so you can check the request is genuine before answering. (The person asking is never told whether the logon name exists.)
 
-## The sysop editor: fqedit
+## The sysop editor: fq edit (fqedit)
 
-`fqedit.exe` is the editor program, like the old server's menus. Run it in the Funeral Quest folder, or use `fqedit.exe --home C:\doors\fq`. It's full screen in a console window (Windows 10 or later, or any Linux terminal). Use the arrow keys, Enter to change something, and Esc to go back.
+The editor is part of fq, like the old server's menus: run `fq.exe edit` (or `fqedit`, which does the same) in the Funeral Quest folder, or use `fq.exe edit --home C:\doors\fq`. Before 1.9.11 it was a separate program; the old `fqedit.exe` / `fqedit-linux` files are deleted by themselves after updating. It's full screen in a console window (Windows 10 or later, or any Linux terminal). Use the arrow keys, Enter to change something, and Esc to go back.
 
 * **Game settings**: every option with a description, grouped (Game, New players, Scoring, Odds, Tournament, Security, Network). Bad values are refused.
 * **Players**: find, edit any value (money, BP, turns, tags, luck, hearse...), close or reopen, set a password, delete.
@@ -429,7 +431,7 @@ Each server has its own key. Its **fingerprint** (like `3DDF-B131-5126-B736`) is
 * Nothing they send can directly change, delete or read a player, a setting, a text file or anything else on your server. Even a raid is only a request: your server decides what happens.
 * Every message is signed (Ed25519) and carries a time stamp, a one-time number and your server's ID. Forged, altered, replayed or misdirected messages are rejected, and the address that sent them gets strikes.
 * Link requests need your OK unless you turn on **Accept requests automatically**. If a server you already know shows up with a different key, it's flagged **KEY CHANGED** and isn't trusted until you accept it.
-* You can **Block** or **Remove** a server at any time. Removing it deletes its players and any letters waiting to go to it.
+* You can **Block** or **Remove** a server at any time. Removing it deletes its players and any letters waiting to go to it. If a removed town tries to link again, the Network tab asks you first (**Yes, link again** / **No** / **No, and block it**), even with automatic accepting on. Towns silent for 7 days are taken off the list by themselves and can link again without asking.
 
 ### Sysops of linked towns: edit reports and messages
 
@@ -502,7 +504,7 @@ A new game day starts at local midnight, on the first action after midnight (the
 
 Funeral Quest is light: it typically needs 30–60 MB of memory and very little CPU, so a $5 VPS or a Raspberry Pi runs it fine. The game only rewrites its data file when something actually changed, which spares SD cards and slow disks. If your server is very small or has many linked towns, these settings (Settings → **Performance**) help further:
 
-* **Time between syncs with linked towns (seconds)** (Network group): 120 normally, 30 to 3600. Longer means less traffic; chat and letters still go out within about 10 seconds, and break-ins happen right away either way.
+* **Time between syncs with linked towns (seconds)** (Network group): 120 normally, 5 to 3600. Shorter means other towns' players and news show up sooner, longer means less traffic; chat and letters still go out within about 10 seconds, and break-ins happen right away either way.
 * **No live chat connections:** normally one connection per linked town stays open so their chat appears in the cafe at once. Turned on, chat from other towns arrives with each sync instead, and those connections (and their memory) go away.
 * **Memory limit (MB):** for example 64 or 128 on a tiny VPS. fq tidies up its memory sooner to stay near it (a little more CPU, less RAM). Takes effect when fq starts.
 
@@ -555,7 +557,7 @@ go test ./...      plays thousands of random moves; checks raids, battles, mail,
 ```
 
 Both scripts build every system listed above. To build just one, for example a Raspberry Pi:
-`CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -o fq-linux-arm .` and the same with `./cmd/fqedit`.
+`CGO_ENABLED=0 GOOS=linux GOARCH=arm GOARM=7 go build -o fq-linux-arm .`. (The editor is part of fq.)
 
 ## What's ported
 
